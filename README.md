@@ -3,6 +3,7 @@ using System; using System.Collections.Generic;
 interface IShape { double CalculateArea(); double CalculatePerimeter(); }
 
 class Circle : IShape { public double Radius;
+
 public Circle(double radius)
 {
     Radius = radius;
@@ -17,8 +18,9 @@ public double CalculatePerimeter()
 {
     return 2 * Math.PI * Radius;
 }
-class Rectangle : IShape { public double Width; public double Height;
+}
 
+class Rectangle : IShape { public double Width; public double Height;
 public Rectangle(double width, double height)
 {
     Width = width;
@@ -32,12 +34,14 @@ public double CalculateArea()
 
 public double CalculatePerimeter()
 {
+
+
     return 2 * (Width + Height);
 }
+
 }
 
 class Triangle : IShape { public double A; public double B; public double C;
-
 public Triangle(double a, double b, double c)
 {
     A = a;
@@ -58,7 +62,6 @@ public double CalculatePerimeter()
 }
 
 class ShapeHelper { public double CalculateArea(double radius) { return Math.PI * radius * radius; }
-
 public double CalculateArea(double width, double height)
 {
     return width * height;
@@ -66,7 +69,6 @@ public double CalculateArea(double width, double height)
 }
 
 class Program { static void Main() { List shapes = new List();
-
     shapes.Add(new Circle(5));
     shapes.Add(new Rectangle(4, 6));
     shapes.Add(new Triangle(3, 4, 5));
@@ -84,3 +86,4 @@ class Program { static void Main() { List shapes = new List();
     Console.WriteLine("Rectangle sahesi: " + helper.CalculateArea(4, 6));
 }
 }
+
